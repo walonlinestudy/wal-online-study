@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Login | WAL Online Study</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0f5fb;
+    padding: 20px;
+}
+
+.container {
+    max-width: 430px;
+    margin: 60px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.logo {
+    text-align: center;
+    font-size: 23px;
+    font-weight: bold;
+    color: #102c54;
+    margin-bottom: 25px;
+}
+
+.logo span {
+    color: #0ea5e9;
+}
+
+h1 {
+    text-align: center;
+    color: #102c54;
+    margin-bottom: 12px;
+}
+
+.description {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #334155;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #38bdf8;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #0879c9;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #075fa0;
+}
+
+.links {
+    text-align: center;
+    margin-top: 22px;
+    line-height: 2;
+}
+
+.links a {
+    color: #0879c9;
+    text-decoration: none;
+}
+
+.back {
+    display: block;
+    margin-top: 25px;
+    text-align: center;
+    color: #0879c9;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        WAL <span>ONLINE STUDY</span>
+    </div>
+
+    <h1>Student Login</h1>
+
+    <p class="description">
+        Welcome back! Log in to continue your learning journey.
+    </p>
+
+    <form id="loginForm">
+
+        <label>Email or Username</label>
+
+        <input type="text"
+        id="username"
+        placeholder="Enter email or username"
+        required>
+
+        <label>Password</label>
+
+        <input type="password"
+        id="password"
+        placeholder="Enter your password"
+        required>
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <div class="links">
+
+        <p>
+            Don't have an account?
+            <a href="register.html">Register here</a>
+        </p>
+
+    </div>
+
+    <a href="index.html" class="back">
+        ← Back to Homepage
+    </a>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("Login page is working! We will connect your secure login system in the next steps.");
+
+});
+
+</script>
+
+</body>
+</html>
