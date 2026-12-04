@@ -2,212 +2,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration - WAL Online Study</title>
 
-<title>Student Registration | WAL Online Study</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<style>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-}
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
 
-body {
-    background: #f0f5fb;
-    padding: 25px;
-}
+    .container {
+      max-width: 450px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
 
-.container {
-    max-width: 500px;
-    margin: 40px auto;
-    background: white;
-    padding: 35px;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
-}
+    h1 {
+      text-align: center;
+      color: #155eaa;
+    }
 
-.logo {
-    text-align: center;
-    font-size: 24px;
-    font-weight: bold;
-    color: #102c54;
-    margin-bottom: 15px;
-}
+    p {
+      text-align: center;
+      color: #64748b;
+    }
 
-.logo span {
-    color: #0ea5e9;
-}
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
 
-h1 {
-    text-align: center;
-    color: #102c54;
-    font-size: 27px;
-    margin-bottom: 10px;
-}
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 15px;
+    }
 
-.description {
-    text-align: center;
-    color: #64748b;
-    margin-bottom: 25px;
-    line-height: 1.5;
-}
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 13px;
+      border: none;
+      border-radius: 6px;
+      background: #155eaa;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
 
-label {
-    display: block;
-    margin-bottom: 7px;
-    font-weight: bold;
-    color: #334155;
-}
+    button:hover {
+      background: #124b87;
+    }
 
-input, select {
-    width: 100%;
-    padding: 13px;
-    margin-bottom: 18px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 15px;
-}
-
-input:focus, select:focus {
-    outline: 2px solid #38bdf8;
-    border-color: #0284c7;
-}
-
-button {
-    width: 100%;
-    padding: 14px;
-    background: #0879c9;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #075fa0;
-}
-
-.login {
-    text-align: center;
-    margin-top: 20px;
-    color: #64748b;
-}
-
-.login a {
-    color: #0879c9;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.back {
-    display: block;
-    text-align: center;
-    margin-top: 20px;
-    text-decoration: none;
-    color: #0879c9;
-}
-
-</style>
+    #message {
+      margin-top: 18px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="container">
+  <div class="container">
+    <h1>WAL Online Study</h1>
+    <p>Create your student account</p>
 
-    <div class="logo">
-        WAL <span>ONLINE STUDY</span>
-    </div>
+    <form id="registerForm">
 
-    <h1>Create Student Account</h1>
+      <label>Full Name</label>
+      <input type="text" name="fullName" required>
 
-    <p class="description">
-        Join our learning community and begin your educational journey.
-    </p>
+      <label>Email Address</label>
+      <input type="email" name="email" required>
 
-    <form id="registrationForm">
+      <label>Class Level</label>
+      <select name="classLevel" required>
+        <option value="">Select your class</option>
+        <option value="S1">Senior 1</option>
+        <option value="S2">Senior 2</option>
+        <option value="S3">Senior 3</option>
+        <option value="S4">Senior 4</option>
+        <option value="S5">Senior 5</option>
+        <option value="S6">Senior 6</option>
+      </select>
 
-        <label>Full Name</label>
-        <input type="text" name="fullname"
-        placeholder="Enter your full name" required>
+      <label>Password</label>
+      <input type="password" name="password" minlength="6" required>
 
-        <label>Email Address</label>
-        <input type="email" name="email"
-        placeholder="Enter your email" required>
+      <label>Confirm Password</label>
+      <input type="password" name="confirmPassword" minlength="6" required>
 
-        <label>Username</label>
-        <input type="text" name="username"
-        placeholder="Choose a username" required>
+      <button type="submit" id="registerButton">
+        Create Account
+      </button>
 
-        <label>School Name</label>
-        <input type="text" name="school"
-        placeholder="Enter your school name">
-
-        <label>Class / Level</label>
-
-        <select name="level" required>
-            <option value="">Select your class</option>
-            <option>Senior 1</option>
-            <option>Senior 2</option>
-            <option>Senior 3</option>
-            <option>Senior 4</option>
-            <option>Senior 5</option>
-            <option>Senior 6</option>
-            <option>Other</option>
-        </select>
-
-        <label>Password</label>
-        <input type="password" name="password"
-        placeholder="Create a password" minlength="8" required>
-
-        <label>Confirm Password</label>
-        <input type="password" name="confirmPassword"
-        placeholder="Confirm your password" minlength="8" required>
-
-        <button type="submit">Create Account</button>
+      <div id="message"></div>
 
     </form>
+  </div>
 
-    <p class="login">
-        Already have an account?
-        <a href="login.html">Login</a>
-    </p>
+  <script>
+    const SUPABASE_URL = 'https://lzbtfkoqlugxpkwswcbx.supabase.co/rest/v1/';
+    const SUPABASE_KEY = 'sb_publishable_zPFGdCBCxLUn6-n6TASPQg_EeowJO9T';
 
-    <a href="index.html" class="back">
-        ← Back to Home
-    </a>
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-</div>
+    const form = document.getElementById('registerForm');
+    const message = document.getElementById('message');
+    const button = document.getElementById('registerButton');
 
-<script>
+    form.addEventListener('submit', async function(event) {
+      event.preventDefault();
 
-document.getElementById("registrationForm")
-.addEventListener("submit", function(event) {
+      const fullName = form.elements.fullName.value.trim();
+      const email = form.elements.email.value.trim();
+      const classLevel = form.elements.classLevel.value;
+      const password = form.elements.password.value;
+      const confirmPassword = form.elements.confirmPassword.value;
 
-    event.preventDefault();
-
-    let password = document.querySelector(
-        'input[name="password"]').value;
-
-    let confirmPassword = document.querySelector(
-        'input[name="confirmPassword"]').value;
-
-    if (password !== confirmPassword) {
-        alert("Your passwords do not match!");
+      if (password !== confirmPassword) {
+        message.textContent = 'Passwords do not match!';
+        message.style.color = 'red';
         return;
-    }
+      }
 
-    alert("Registration form completed successfully! " +
-          "We will connect account creation in the next step.");
+      button.disabled = true;
+      button.textContent = 'Creating account...';
+      message.textContent = '';
 
-});
+      try {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            emailRedirectTo: 'https://walonlinestudy.github.io/wal-online-study/',
+            data: {
+              full_name: fullName,
+              class_level: classLevel
+            }
+          }
+        });
 
-</script>
+        if (error) throw error;
+
+        message.style.color = 'green';
+        message.textContent =
+          'Registration successful! Please check your email for confirmation.';
+
+        form.reset();
+
+      } catch (error) {
+        message.style.color = 'red';
+        message.textContent = error.message;
+
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Create Account';
+      }
+    });
+  </script>
 
 </body>
 </html>
