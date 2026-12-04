@@ -1,493 +1,182 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | WAL Online Study</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-<title>WAL Online Study | Education for Everyone</title>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
 
-<style>
+        .login-box {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        h1 {
+            text-align: center;
+            color: #123b70;
+            margin-bottom: 8px;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #1e293b;
-}
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
 
-/* NAVIGATION */
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #334155;
+            font-weight: bold;
+        }
 
-header {
-    background: #102c54;
-    color: white;
-    padding: 20px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-}
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 16px;
+        }
 
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-}
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #123b70;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
 
-.logo span {
-    color: #38bdf8;
-}
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-    font-size: 14px;
-}
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
 
-nav a:hover {
-    color: #38bdf8;
-}
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
 
-/* HERO SECTION */
-
-.hero {
-    background: linear-gradient(135deg, #102c54, #1769aa);
-    color: white;
-    text-align: center;
-    padding: 85px 20px;
-}
-
-.hero h1 {
-    font-size: 42px;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    max-width: 700px;
-    margin: 0 auto 25px;
-    line-height: 1.8;
-    font-size: 17px;
-}
-
-.search {
-    max-width: 500px;
-    margin: auto;
-    display: flex;
-    gap: 10px;
-}
-
-.search input {
-    flex: 1;
-    padding: 14px;
-    border-radius: 7px;
-    border: none;
-    font-size: 16px;
-}
-
-.search button {
-    background: #38bdf8;
-    color: #102c54;
-    border: none;
-    border-radius: 7px;
-    padding: 14px 20px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-/* GENERAL SECTIONS */
-
-.section {
-    padding: 60px 7%;
-}
-
-.section h2 {
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.section-intro {
-    text-align: center;
-    color: #64748b;
-    margin-bottom: 35px;
-    line-height: 1.7;
-}
-
-/* SUBJECT CARDS */
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-}
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-}
-
-.card .icon {
-    font-size: 35px;
-}
-
-.card h3 {
-    color: #102c54;
-    margin: 15px 0;
-}
-
-.card p {
-    color: #64748b;
-    line-height: 1.7;
-}
-
-.card a {
-    display: inline-block;
-    margin-top: 15px;
-    color: #0879c9;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-/* RESEARCH */
-
-.research {
-    background: #e4f2ff;
-    text-align: center;
-}
-
-.research p {
-    max-width: 750px;
-    margin: 20px auto;
-    line-height: 1.8;
-    color: #475569;
-}
-
-.btn {
-    display: inline-block;
-    background: #0879c9;
-    color: white;
-    padding: 14px 24px;
-    border-radius: 7px;
-    text-decoration: none;
-    margin-top: 15px;
-}
-
-/* FOOTER */
-
-footer {
-    background: #102c54;
-    color: white;
-    text-align: center;
-    padding: 35px 15px;
-}
-
-footer p {
-    margin-top: 12px;
-    color: #cbd5e1;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-
-    header {
-        justify-content: center;
-        gap: 15px;
-        text-align: center;
-    }
-
-    nav {
-        line-height: 2.5;
-    }
-
-    nav a {
-        margin: 5px;
-    }
-
-    .hero h1 {
-        font-size: 30px;
-    }
-
-    .search {
-        flex-direction: column;
-    }
-
-    .search input,
-    .search button {
-        width: 100%;
-    }
-}
-
-</style>
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
 </head>
 
 <body>
+    <div class="login-box">
+        <h1>WAL Online Study</h1>
+        <p class="subtitle">Student Login</p>
 
-<header>
+        <form id="loginForm">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                required
+                placeholder="Enter your email"
+            >
 
-    <div class="logo">
-        WAL <span>ONLINE STUDY</span>
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                required
+                placeholder="Enter your password"
+            >
+
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+        </form>
+
+        <p id="message"></p>
+
+        <div class="links">
+            Don't have an account?
+            <a href="register.html">Register here</a>
+        </div>
     </div>
 
-<nav>
-    <a href="#home">Home</a>
-    <a href="#subjects">Subjects</a>
-    <a href="#research">Research</a>
-    <a href="#resources">Resources</a>
-    <a href="#about">About</a>
-    <a href="login.html">Login</a>
-    <a href="register.html">Register</a>
-</nav>
+    <script>
+        const SUPABASE_URL = "https://lzbtfkoqlugxpkwswcbx.supabase.co";
 
-</header>
+        // Replace this line with your existing Supabase Publishable Key.
+        const SUPABASE_KEY = "sb_publishable_zPFGdCBCxLUn6-n6TASPQg_EeowJO9T";
 
-<!-- HOME -->
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
 
-<section class="hero" id="home">
+        const loginForm = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const loginButton = document.getElementById("loginButton");
 
-    <h1>Learn. Research. Explore. Achieve.</h1>
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
 
-    <p>
-        Welcome to WAL Online Study. Discover learning materials,
-        study notes, academic research, online lessons, and
-        opportunities to build your future.
-    </p>
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
 
-    <div class="search">
-        <input type="text" id="searchInput"
-        placeholder="Search for a subject...">
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in...";
+            message.textContent = "";
 
-        <button onclick="searchSubjects()">Search</button>
-    </div>
+            try {
+                const { data, error } =
+                    await supabaseClient.auth.signInWithPassword({
+                        email: email,
+                        password: password
+                    });
 
-</section>
+                if (error) {
+                    throw error;
+                }
 
-<!-- SUBJECTS -->
+                message.style.color = "green";
+                message.textContent = "Login successful! Opening dashboard...";
 
-<section class="section" id="subjects">
+                window.location.href = "student-dashboard.html";
 
-    <h2>Explore Subjects</h2>
+            } catch (error) {
+                message.style.color = "red";
+                message.textContent = error.message;
 
-    <p class="section-intro">
-        Discover subjects and expand your knowledge.
-    </p>
-
-    <div class="cards" id="subjectCards">
-
-        <div class="card">
-            <div class="icon">📐</div>
-            <h3>Mathematics</h3>
-            <p>Algebra, geometry, statistics and calculations.</p>
-            <a href="#">Explore Mathematics →</a>
-        </div>
-
-        <div class="card">
-            <div class="icon">🧬</div>
-            <h3>Biology</h3>
-            <p>Living organisms, the human body and nature.</p>
-            <a href="#">Explore Biology →</a>
-        </div>
-
-        <div class="card">
-            <div class="icon">⚗️</div>
-            <h3>Chemistry</h3>
-            <p>Elements, compounds, reactions and experiments.</p>
-            <a href="#">Explore Chemistry →</a>
-        </div>
-
-        <div class="card">
-            <div class="icon">⚡</div>
-            <h3>Physics</h3>
-            <p>Energy, forces, motion and electricity.</p>
-            <a href="#">Explore Physics →</a>
-        </div>
-
-        <div class="card">
-            <div class="icon">📚</div>
-            <h3>English</h3>
-            <p>Grammar, writing, literature and communication.</p>
-            <a href="#">Explore English →</a>
-        </div>
-
-        <div class="card">
-            <div class="icon">💻</div>
-            <h3>ICT</h3>
-            <p>Computers, technology and digital skills.</p>
-            <a href="#">Explore ICT →</a>
-        </div>
-
-        <div class="card">
-            <div class="icon">🌍</div>
-            <h3>Geography</h3>
-            <p>Earth, climate, maps and the environment.</p>
-            <a href="#">Explore Geography →</a>
-        </div>
-
-        <div class="card">
-            <div class="icon">🏛️</div>
-            <h3>History</h3>
-            <p>Past events, civilizations and human development.</p>
-            <a href="#">Explore History →</a>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- RESEARCH -->
-
-<section class="section research" id="research">
-
-    <h2>Research & Knowledge Center</h2>
-
-    <p>
-        Learn how to conduct research, write academic projects,
-        find reliable information, develop research questions,
-        and explore knowledge from different disciplines.
-    </p>
-
-    <a class="btn" href="#resources">Discover Research</a>
-
-</section>
-
-<!-- RESOURCES -->
-
-<section class="section" id="resources">
-
-    <h2>Learning Resources</h2>
-
-    <p class="section-intro">
-        Resources to support your learning and academic success.
-    </p>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">📝</div>
-            <h3>Study Notes</h3>
-            <p>Revision notes, summaries and explanations.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🎥</div>
-            <h3>Video Lessons</h3>
-            <p>Educational videos and guided lessons.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🧪</div>
-            <h3>Tests & Exams</h3>
-            <p>Practice quizzes and examination preparation.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🔬</div>
-            <h3>Research Materials</h3>
-            <p>Research guides, projects and academic resources.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ABOUT -->
-
-<section class="section" id="about">
-
-    <h2>About WAL Online Study</h2>
-
-    <p class="section-intro">
-        Our mission is to make education, knowledge, research
-        and learning resources accessible to everyone.
-        We believe that every learner deserves an opportunity
-        to learn, grow and succeed.
-    </p>
-
-</section>
-
-<!-- FOOTER -->
-<section style="text-align:center; padding:40px;">
-
-    <h2>Join WAL Online Study</h2>
-
-    <p style="margin:20px;">
-        Create your student account and start learning.
-    </p>
-
-    <a href="register.html"
-       style="background:#0879c9;
-       color:white;
-       padding:15px 25px;
-       text-decoration:none;
-       border-radius:8px;">
-
-       Register as a Student
-
-    </a>
-
-</section>
-<footer>
-
-    <h2>WAL ONLINE STUDY</h2>
-
-    <p>Learn. Research. Explore. Achieve.</p>
-
-    <p>Education for Everyone.</p>
-
-    <p>© 2026 WAL Online Study</p>
-
-</footer>
-
-<script>
-
-function searchSubjects() {
-
-    let search = document.getElementById("searchInput")
-        .value.toLowerCase().trim();
-
-    let cards = document.querySelectorAll("#subjectCards .card");
-
-    let found = false;
-
-    cards.forEach(function(card) {
-
-        let text = card.innerText.toLowerCase();
-
-        if (text.includes(search)) {
-            card.style.display = "block";
-            found = true;
-        } else {
-            card.style.display = "none";
-        }
-
-    });
-
-    if (search === "") {
-        cards.forEach(function(card) {
-            card.style.display = "block";
+                loginButton.disabled = false;
+                loginButton.textContent = "Login";
+            }
         });
-        return;
-    }
-
-    if (!found) {
-        alert("No subject found. Please try another search.");
-    }
-
-}
-
-</script>
-
+    </script>
 </body>
 </html>
