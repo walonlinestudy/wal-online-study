@@ -1,181 +1,182 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | WAL Online Study</title>
 
-<title>Student Login | WAL Online Study</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<style>
+    <style>
+        * { box-sizing: border-box; }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
 
-body {
-    background: #f0f5fb;
-    padding: 20px;
-}
+        .login-box {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
 
-.container {
-    max-width: 430px;
-    margin: 60px auto;
-    background: white;
-    padding: 35px;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
-}
+        h1 {
+            text-align: center;
+            color: #123b70;
+        }
 
-.logo {
-    text-align: center;
-    font-size: 23px;
-    font-weight: bold;
-    color: #102c54;
-    margin-bottom: 25px;
-}
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
 
-.logo span {
-    color: #0ea5e9;
-}
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            color: #334155;
+        }
 
-h1 {
-    text-align: center;
-    color: #102c54;
-    margin-bottom: 12px;
-}
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 16px;
+        }
 
-.description {
-    text-align: center;
-    color: #64748b;
-    margin-bottom: 30px;
-    line-height: 1.6;
-}
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #123b70;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
 
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-    color: #334155;
-}
+        button:disabled {
+            opacity: 0.6;
+        }
 
-input {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 20px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 15px;
-}
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
 
-input:focus {
-    outline: 2px solid #38bdf8;
-}
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
 
-button {
-    width: 100%;
-    padding: 14px;
-    background: #0879c9;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #075fa0;
-}
-
-.links {
-    text-align: center;
-    margin-top: 22px;
-    line-height: 2;
-}
-
-.links a {
-    color: #0879c9;
-    text-decoration: none;
-}
-
-.back {
-    display: block;
-    margin-top: 25px;
-    text-align: center;
-    color: #0879c9;
-    text-decoration: none;
-}
-
-</style>
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
 </head>
 
 <body>
+    <div class="login-box">
+        <h1>WAL Online Study</h1>
+        <p class="subtitle">Student Login</p>
 
-<div class="container">
+        <form id="loginForm">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
 
-    <div class="logo">
-        WAL <span>ONLINE STUDY</span>
-    </div>
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
 
-    <h1>Student Login</h1>
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+        </form>
 
-    <p class="description">
-        Welcome back! Log in to continue your learning journey.
-    </p>
+        <p id="message"></p>
 
-    <form id="loginForm">
-
-        <label>Email or Username</label>
-
-        <input type="text"
-        id="username"
-        placeholder="Enter email or username"
-        required>
-
-        <label>Password</label>
-
-        <input type="password"
-        id="password"
-        placeholder="Enter your password"
-        required>
-
-        <button type="submit">
-            Login
-        </button>
-
-    </form>
-
-    <div class="links">
-
-        <p>
+        <div class="links">
             Don't have an account?
             <a href="register.html">Register here</a>
-        </p>
-
+        </div>
     </div>
 
-    <a href="index.html" class="back">
-        ← Back to Homepage
-    </a>
+    <script>
+        const SUPABASE_URL =
+            "https://lzbtfkoqlugxpkwswcbx.supabase.co";
 
-</div>
+        // Insert your existing Supabase Publishable Key below.
+        const SUPABASE_KEY =
+            "sb_publishable_zPFGdCBCxLUn6-n6TASPQg_EeowJO9T";
 
-<script>
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
 
-document.getElementById("loginForm")
-.addEventListener("submit", function(event) {
+        const loginForm = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const loginButton = document.getElementById("loginButton");
 
-    event.preventDefault();
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
 
-    alert("Login page is working! We will connect your secure login system in the next steps.");
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
 
-});
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in...";
+            message.textContent = "";
 
-</script>
+            try {
+                const { data, error } =
+                    await supabaseClient.auth.signInWithPassword({
+                        email: email,
+                        password: password
+                    });
 
+                if (error) {
+                    throw error;
+                }
+
+                message.style.color = "green";
+                message.textContent = "Login successful!";
+
+                window.location.href = "student-dashboard.html";
+
+            } catch (error) {
+                message.style.color = "red";
+                message.textContent = error.message;
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Login";
+            }
+        });
+    </script>
 </body>
 </html>
